@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All Bugs</h2>
+<a href="{{ url_for('bug.create_bug') }}" class="btn btn-success mb-3">+ New Bug</a>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th><th>Title</th><th>Status</th><th>Priority</th><th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for bug in bugs %}
+        <tr>
+            <td>{{ bug.id }}</td>
+            <td>{{ bug.title }}</td>
+            <td>{{ bug.status }}</td>
+            <td>{{ bug.priority }}</td>
+            <td>
+                <a href="{{ url_for('bug.view_bug', bug_id=bug.id) }}" class="btn btn-info btn-sm">View</a>
+                <a href="{{ url_for('bug.edit_bug', bug_id=bug.id) }}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{{ url_for('bug.delete_bug', bug_id=bug.id) }}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ 'Edit Bug' if bug else 'Create Bug' }}</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label>Title</label>
+        <input type="text" name="title" class="form-control" value="{{ bug.title if bug else '' }}" required>
+    </div>
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea name="description" class="form-control" required>{{ bug.description if bug else '' }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label>Priority</label>
+        <select name="priority" class="form-control">
+            <option value="Low" {% if bug and bug.priority == 'Low' %}selected{% endif %}>Low</option>
+            <option value="Medium" {% if bug and bug.priority == 'Medium' %}selected{% endif %}>Medium</option>
+            <option value="High" {% if bug and bug.priority == 'High' %}selected{% endif %}>High</option>
+        </select>
+    </div>
+    {% if bug %}
+    <div class="mb-3">
+        <label>Status</label>
+        <select name="status" class="form-control">
+            <option value="Open" {% if bug.status == 'Open' %}selected{% endif %}>Open</option>
+            <option value="In Progress" {% if bug.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+            <option value="Resolved" {% if bug.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+            <option value="Closed" {% if bug.status == 'Closed' %}selected{% endif %}>Closed</option>
+        </select>
+    </div>
+    {% endif %}
+    <div class="mb-3">
+        <label>Assign To</label>
+        <select name="assigned_to" class="form-control">
+            <option value="">-- None --</option>
+            {% for user in users %}
+            <option value="{{ user.id }}" {% if bug and bug.assigned_to == user.id %}selected{% endif %}>{{ user.username }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button class="btn btn-primary">{{ 'Update' if bug else 'Create' }}</button>
+</form>
+{% endblock %}

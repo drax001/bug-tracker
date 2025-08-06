@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ bug.title }}</h2>
+<p><strong>Description:</strong> {{ bug.description }}</p>
+<p><strong>Status:</strong> {{ bug.status }}</p>
+<p><strong>Priority:</strong> {{ bug.priority }}</p>
+<p><strong>Created At:</strong> {{ bug.created_at }}</p>
+<a href="{{ url_for('bug.edit_bug', bug_id=bug.id) }}" class="btn btn-warning">Edit</a>
+<a href="{{ url_for('bug.delete_bug', bug_id=bug.id) }}" class="btn btn-danger">Delete</a>
+{% endblock %}
